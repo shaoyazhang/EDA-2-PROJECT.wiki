@@ -9,6 +9,5 @@
 
 
 
-Shaoya Zhang, Iker Vieira and Rachdi
-3 members
-DATE OF SUBMISSION
+#### Shaoya Zhang, Iker Vieira and Rachdi
+#### DATE OF SUBMISSION
