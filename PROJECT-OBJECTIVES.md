@@ -1,6 +1,7 @@
 # Mandatory objectives 
 ## Entities and structs definitions
 To achieve this objective we used normal typedef structs and also JSON files to store data.
+
 `typedef struct
 {
     char name[MAX_SKILL_NAME];
@@ -11,6 +12,7 @@ To achieve this objective we used normal typedef structs and also JSON files to 
     int hp; 
     int def;
 }Skill;`
+
 ***
 ***
 ·Description of how was implemented
