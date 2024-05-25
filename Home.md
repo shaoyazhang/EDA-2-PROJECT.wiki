@@ -12,5 +12,5 @@
 
 
 
-#### By: Shaoya Zhang, Iker Vieira and Rachdi
+#### By: Shaoya Zhang, Iker Vieira and Aya Rachdi
 #### DATE OF SUBMISSION
