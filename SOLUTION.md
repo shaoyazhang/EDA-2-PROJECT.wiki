@@ -1,12 +1,12 @@
 
 
-## System Architecture
+# System Architecture
 
-# Diagram of the System Architecture
+#@ Diagram of the System Architecture
 
 Include a system architecture diagram here.
 
-# Description of the Main Blocks and Their Functionality
+#@ Description of the Main Blocks and Their Functionality
 
 1. Main Modules
 
@@ -69,7 +69,7 @@ The game begins with a predefined start node (initial scenario) and progresses t
 
 The decisions made in each scenario influence the enemies faced in future scenarios, adding a strategic layer to the game.
 
-## Error Handling
+# Error Handling
 
 - Validation and Checks
 
@@ -93,13 +93,13 @@ In critical failure scenarios, the code ensures that resources are properly rele
 
 Overall, the error handling strategy is designed to catch errors early, provide meaningful diagnostics, and ensure the program can either recover from errors or exit cleanly.
 
-## Data Model Design
+# Data Model Design
 
-# Diagram of Data Flow
+## Diagram of Data Flow
 
 Include a data flow diagram here.
 
-# Description of Data Flow
+## Description of Data Flow
 
 External Datasets → Data Loading and Initialization → Gameplay Flow → Battle System → Graph Management → Game End
 
@@ -123,9 +123,9 @@ Graph management plays a crucial role in tracking player progress and determinin
 
 After the game, final scenarios are identified, and outcomes are presented to the player, summarizing their journey and results.
 
-## Dataset Description and Processing
+# Dataset Description and Processing
 
-# Description of the Datasets
+## Description of the Datasets
 
 - Main Datasets
 
