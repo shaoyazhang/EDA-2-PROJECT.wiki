@@ -100,7 +100,7 @@ Overall, the error handling strategy is designed to catch errors early, provide 
 
 ## Diagram of Data Flow
 
-Include a data flow diagram here.
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167298958/e7439aee-44bc-424e-8931-7580cfd4a87b)
 
 ## Description of Data Flow
 
