@@ -24,7 +24,7 @@ Additional Modules: There are other supporting modules for specific functionalit
 
 - Character and Enemy Initialization: The characterInit and enemyInit functions read JSON strings to initialize player characters and enemies, respectively. They extract attributes like health points, attack, defense, and skills.
 
--Game Loop: The main game loop in game.c handles player inputs, updates the game state, and triggers events based on player decisions. It ensures smooth progression through the game.
+- Game Loop: The main game loop in game.c handles player inputs, updates the game state, and triggers events based on player decisions. It ensures smooth progression through the game.
 
 - Skill Usage Tracking: A dictionary-based system counts the usage of various skills, providing insights into player actions and skill effectiveness.
 
