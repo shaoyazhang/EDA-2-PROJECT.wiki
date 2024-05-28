@@ -1,4 +1,3 @@
-# REFERENCES
 
-cJSON Library: https://github.com/DaveGamble/cJSON
-chatGPT: https://chatgpt.com/
+1. cJSON Library: https://github.com/DaveGamble/cJSON
+1. chatGPT: https://chatgpt.com/
