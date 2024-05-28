@@ -50,6 +50,12 @@ All the code related to this can be found in "scenario_config.json", "skills.jso
 ## Interactive menu (UI)
 The interactive menu allows the player to start a new game, configure their character, and test the skill selection system. The menu is implemented using a basic text-based interface. The initial setup involves reading character data from a JSON file, which includes initializing character attributes and their skills.
 
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/69f3dcd9-f852-4c86-a335-23b8f06de57c)
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/b835875d-6e8f-42f7-8d91-babe39e7796e)
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/87bd3614-65ab-4768-a4a8-c152461c81a4)
+
+
+
 Variables Used and Their Purposes:
 
 * selec_charac: An integer variable used to store the selected character.
