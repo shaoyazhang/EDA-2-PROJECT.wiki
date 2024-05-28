@@ -22,19 +22,68 @@ And finally, the scenario structure has name, description and decision as variab
 Since we are just defining structs for the moment, the Big O complexity of this part of the code is O(1). The time required for developing this objective was approximately 2 hours. It can be found in the file names game.h in the lines 32 - 89.
 ## 
 ## Scenarios and narrative
+To develop the central plot of the game, we divided the storyline into four main scenarios, each with its own narrative description and decision options for the player. The implementation was enhanced by a **desirable objective** to load game configurations from a JSON file, which included scenarios, enemies, questions, and options. 
+In the following image you will see an example in our first scenario:
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/c32c0dd2-87eb-4a94-93d8-1ea753e4320e)
+
+Data Structures Chosen and Their Expected Use:
+* Structs: Already seen in the first objective, and used to define the various components of the game (scenarios, options, enemies, skills).
+* JSON: Chosen for its simplicity and ease of use in representing hierarchical data structures. This format allows for straightforward initialization and updating of game configurations.
+
+Big O Performance: 
+
+* The time complexity for loading and parsing the JSON is O(n), where n is the size of the JSON file.
+
+Time Required for Developing this Objective:
+
+* The implementation of this objective took approximately between 10 and 12 hours, including:
+
+1. Designing the JSON schema (4-5 hours approx.)
+2. Coding the struct definitions and JSON parsing (3-4 hours approx.)
+3. Testing and debugging (3 hours approx.)
+
+Location in Code:
+
+All the code related to this can be found in "scenario_config.json", "skills.json", and the structs in "game.h" (lines 34-90).
 ## 
 ## Interactive menu (UI)
+The interactive menu allows the player to start a new game, configure their character, and test the skill selection system. The menu is implemented using a basic text-based interface. The initial setup involves reading character data from a JSON file, which includes initializing character attributes and their skills.
+
+Variables Used and Their Purposes:
+
+* selec_charac: An integer variable used to store the selected character.
+* jsonString: A string containing the JSON data read from the file.
+* players: A pointer to an array of Character structs.
+* num_characters: An integer holding the number of characters initialized from the JSON file.
+
+Data Structures Chosen and Their Expected Use:
+
+* Character Struct: Holds data for each game character, including their name, attributes (hp, atk, def), and skills.
+* Skill Struct: Holds data for each skill, including name, description, type, duration, and attribute modifications (atk, hp, def).
+* JSON: Used for storing and loading character configurations.
+
+Big O Performance
+
+* Menu Display: O(1) for displaying static text.
+* JSON Parsing: O(n) where n is the number of characters and skills in the JSON file. Each character and their skills are processed linearly.
 ##
+
 ## Skill System
 ##
+
 ## Queue-based turns
 ##
+
 ## Fight flow
 ##
+
 ## Scenario Graph
 ##
+
 ## Start and End Nodes
 ##
+
 ## Scenario Logic
 
 
