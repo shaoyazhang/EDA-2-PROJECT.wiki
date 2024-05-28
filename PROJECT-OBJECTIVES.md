@@ -73,9 +73,64 @@ Big O Performance
 
 * Menu Display: O(1) for displaying static text.
 * JSON Parsing: O(n) where n is the number of characters and skills in the JSON file. Each character and their skills are processed linearly.
-##
+
+Location:
+
+* In "main.c" (lines 8-14 and 124-143), line 6 of "initialization.h", and in the file "skills.json"
+
+## 
 
 ## Skill System
+The skill system was developed to define specific skills for both the player and the enemies. These abilities modify the HP, ATK, and DEF attributes of characters during fights. Skills are categorized into direct attacks and temporary modifiers, and they are defined in JSON files for easy configuration and loading.
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/95a8568b-eeaa-4d68-8fd4-4757ce939c09)
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/1a203d05-11ec-4a31-9d34-fd8e584c5db3)
+
+This is the unction to make character and enemy apply their skills and update their points
+
+void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkillIdx, int turnIdx)
+
+    if (turnIdx == 1) // players turn
+    {
+        // update points after player applies a skill
+        if (strcmp(player->skills[playerSkillIdx].type, "Direct attack") == 0)
+        {
+            // if it is a direct attack, we update enemy's points
+            enemy->hp += player->skills[playerSkillIdx].hp;
+            enemy->atk += player->skills[playerSkillIdx].atk;
+            enemy->def += player->skills[playerSkillIdx].def;
+        }
+        else if ((strcmp(player->skills[playerSkillIdx].type, "Temporary modifier") == 0) &&
+            player->skills[playerSkillIdx].duration >0)
+        {
+            // if it is a temporary modifier, we update player's points
+            player->atk += player->skills[playerSkillIdx].atk;
+            player->def += player->skills[playerSkillIdx].def;
+            player->hp += player->skills[playerSkillIdx].hp;
+            player->skills[playerSkillIdx].duration--;
+        }
+    }
+    else if (turnIdx == 2) // enemy's turn
+    {
+        // update points after enemy applies a skill
+        if (strcmp(enemy->skills[pcSkillIdx].type, "Direct attack") == 0)
+        {   
+            // if it is a direct attack, we update player's points 
+            player->atk += enemy->skills[pcSkillIdx].atk; 
+            player->def += enemy->skills[pcSkillIdx].def;
+            player->hp += enemy->skills[pcSkillIdx].hp;
+        }
+        else if (strcmp(enemy->skills[pcSkillIdx].type, "Temporary modifier") == 0 &&
+            enemy->skills[pcSkillIdx].duration > 0)
+        {
+            // if it is a temporary modifier, we update enemy's points
+            enemy->atk += enemy->skills[pcSkillIdx].atk;
+            enemy->def += enemy->skills[pcSkillIdx].def;
+            enemy->hp += enemy->skills[pcSkillIdx].hp;
+            enemy->skills[pcSkillIdx].duration--;
+        }
+    }
+
 ##
 
 ## Queue-based turns
