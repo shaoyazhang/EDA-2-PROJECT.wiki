@@ -2,6 +2,8 @@
 This section should dive deep into the solution developed for this project. 
 
 
+## System Architecture
+## Error Handling 
 
 ## Data model design 
 
