@@ -86,7 +86,7 @@ The skill system was developed to define specific skills for both the player and
 ![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/95a8568b-eeaa-4d68-8fd4-4757ce939c09)
 ![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/1a203d05-11ec-4a31-9d34-fd8e584c5db3)
 
-This is the unction to make character and enemy apply their skills and update their points
+This is the function to make character and enemy apply their skills and update their points
 
 void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkillIdx, int turnIdx)
 
@@ -131,6 +131,30 @@ void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkil
         }
     }
 
+Variables Used and Their Purposes:
+
+* playerSkillIdx: Index of the skill being used by the player.
+* pcSkillIdx: Index of the skill being used by the enemy.
+* turnIdx: Indicates whose turn it is (1 for player, 2 for enemy).
+
+
+Big O Performance:
+
+* Print Character Skills: O(n) where n is the maximum number of skills (MAX_SKILL) since each skill is checked and potentially printed.
+* Apply Skill: O(1) since it directly accesses and modifies attributes based on the provided skill indices and type.
+
+Time Required for Developing this Objective:
+
+The implementation of this objective took approximately approximately at least 8 hours
+* Defining skill structures and JSON schema (2 hours)
+* Coding the skill application and printing functions (4 hours)
+* Testing and debugging (1-2 hours)
+
+Location in Code:
+
+* In the JSON files "skills.json" and "scenario_config.json".
+* The structures in "game.h"
+* And the functions in "game.c"
 ##
 
 ## Queue-based turns
