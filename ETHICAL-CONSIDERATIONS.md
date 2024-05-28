@@ -1,3 +1,1 @@
-Ethical considerations: 
-
-The game was entirely thought and written by the members of this group.
+All game content, including scenarios, decisions, and enemy attributes, was conceived and written by the project team members. No external or copyrighted material was used without proper attribution. The JSON library was utilized for JSON parsing, and appropriate credit has been given. ChatGPT was used to enhance the text and structure of the report, but all original content was created by the team.
