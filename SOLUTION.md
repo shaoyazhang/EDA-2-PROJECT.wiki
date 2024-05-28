@@ -4,7 +4,10 @@
 
 ## Diagram of the System Architecture
 
-Include a system architecture diagram here.
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167298958/0766a300-eb9c-479e-b69b-39bdec77e893)
+
+
+
 
 ## Description of the Main Blocks and Their Functionality
 
