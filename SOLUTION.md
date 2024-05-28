@@ -2,11 +2,11 @@
 
 # System Architecture
 
-#@ Diagram of the System Architecture
+## Diagram of the System Architecture
 
 Include a system architecture diagram here.
 
-#@ Description of the Main Blocks and Their Functionality
+## Description of the Main Blocks and Their Functionality
 
 1. Main Modules
 
