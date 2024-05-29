@@ -1,15 +1,14 @@
 ### INTRODUCTION
 
-### PROJECT OBJECTIVES (missing)
+### PROJECT OBJECTIVES 
 
 * Mandatory objectives met
 * Desirable objectives met
-* Exploratory objectives met
 
-### SOLUTION (missing)
+### SOLUTION 
 
 * System Architecture
-* Error Handling [At most 250 words] (missing)
+* Error Handling 
 * Data model design
 * Dataset description and processing
 
