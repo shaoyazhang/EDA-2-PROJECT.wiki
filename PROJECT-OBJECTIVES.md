@@ -87,7 +87,7 @@ The skill system was developed to define specific skills for both the player and
 ![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/1a203d05-11ec-4a31-9d34-fd8e584c5db3)
 
 This is the function to make character and enemy apply their skills and update their points
-
+```
 void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkillIdx, int turnIdx, Stack* stack, bool timeStrikeUsed)
 {
     if (turnIdx == 1) // players turn
@@ -154,7 +154,7 @@ void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkil
         }
     }
 }
-
+```
 Variables Used and Their Purposes:
 
 * playerSkillIdx: Index of the skill being used by the player.
