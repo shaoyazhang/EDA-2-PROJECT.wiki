@@ -200,16 +200,15 @@ This function implements the turn-based combat system using a queue to manage tu
 
 * Initialization
 
-    printf("Player HP: %d, ATK: %d, DEF: %d\n", player.hp, player.atk, player.def);
-    printf("Enemy HP: %d, ATK: %d, DEF: %d\n", enemy.hp, enemy.atk, enemy.def);
-    printf("\n");
-    
-    // stack
-    Stack* stack = stackInit(); 
-    bool timeStrikeUsed = false;
-    int oneTimeStrike = 1;
-    int k = rand()%stack->size + 1; // random k-th move
-    int strikeSkillIdx = getKthMoveIndexFromTop(stack, k); // return the strike skill index
+printf("Player HP: %d, ATK: %d, DEF: %d\n", player.hp, player.atk, player.def);
+printf("Enemy HP: %d, ATK: %d, DEF: %d\n", enemy.hp, enemy.atk, enemy.def);
+printf("\n");
+// stack
+Stack* stack = stackInit(); 
+bool timeStrikeUsed = false;
+int oneTimeStrike = 1;
+int k = rand()%stack->size + 1; // random k-th move
+int strikeSkillIdx = getKthMoveIndexFromTop(stack, k); // return the strike skill index
 
 1. Prints initial HP, ATK, and DEF of both player and enemy.
 2. Initializes a stack to store moves and a hash table to track skill usage.
@@ -232,13 +231,42 @@ The loop continues until the queue is empty. And on each iteration, the front of
 * Randomly selects an available skill for the enemy.
 * Applies the selected skill and updates the skill usage count.
 
-End of Turn:
+3. At the end of the turn:
 
-Dequeues the turn from the queue.
-Prints updated HP, ATK, and DEF of both characters.
-Checks if the player or enemy has won the battle.`
+* Dequeues the turn from the queue.
+* Prints updated HP, ATK, and DEF of both characters.
+* Checks if the player or enemy has won the battle.`
+
+        dequeue(q);
+        printf("\n");
+        printf("Player HP: %d, ATK: %d, DEF: %d\n", player.hp, player.atk, player.def);
+        printf("Enemy HP: %d, ATK: %d, DEF: %d\n", enemy.hp, enemy.atk, enemy.def);
+        printf("\n");
 
 ##
+
+4. End of the combat
+
+* If all turns are used without a decisive win, prompts a restart of the fight.
+
+        if (result == 1) 
+        {
+            printSkillCounts(ht);
+            freeHashTable(ht);
+            return true; // return true if player wins      
+        }
+        // 
+        else if(result == 0) 
+        {
+            printSkillCounts(ht);
+            freeHashTable(ht);
+            return false; // return false if player looses          
+        }        
+    }
+    printSkillCounts(ht);
+    freeHashTable(ht);
+    printf("Fight turns are over, you need to restart the fight again\n");
+    return false;
 
 ## Scenario Graph
 ##
