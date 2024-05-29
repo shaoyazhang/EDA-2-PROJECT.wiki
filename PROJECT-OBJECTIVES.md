@@ -194,21 +194,24 @@ Code Location:
 ##
 
 ## Fight flow
-This function implements the turn-based combat system using a queue to manage turns. Since it is just a big function let's break down the main parts:
+This function implements the turn-based combat system using a queue to manage turns and a stack to manage moves and skill indices. Since it is just a big function let's break down the main parts:
 
 **_Note: The hash table used in this function is part of a desirable objective and will be discussed in detail later. For now, consider that it tracks skill usage during combat and is taken into account for performance and other aspects of the game._**
 
 * Initialization
 
-printf("Player HP: %d, ATK: %d, DEF: %d\n", player.hp, player.atk, player.def);
-printf("Enemy HP: %d, ATK: %d, DEF: %d\n", enemy.hp, enemy.atk, enemy.def);
-printf("\n");
-// stack
-Stack* stack = stackInit(); 
-bool timeStrikeUsed = false;
-int oneTimeStrike = 1;
-int k = rand()%stack->size + 1; // random k-th move
-int strikeSkillIdx = getKthMoveIndexFromTop(stack, k); // return the strike skill index
+`printf("Player HP: %d, ATK: %d, DEF: %d\n", player.hp, player.atk, player.def);`
+
+`printf("Enemy HP: %d, ATK: %d, DEF: %d\n", enemy.hp, enemy.atk, enemy.def);`
+
+`printf("\n");`
+
+`// stack`
+`Stack* stack = stackInit();` 
+`bool timeStrikeUsed = false;`
+`int oneTimeStrike = 1;`
+`int k = rand()%stack->size + 1; // random k-th move`
+`int strikeSkillIdx = getKthMoveIndexFromTop(stack, k); // return the strike skill index`
 
 1. Prints initial HP, ATK, and DEF of both player and enemy.
 2. Initializes a stack to store moves and a hash table to track skill usage.
@@ -267,6 +270,44 @@ The loop continues until the queue is empty. And on each iteration, the front of
     freeHashTable(ht);
     printf("Fight turns are over, you need to restart the fight again\n");
     return false;
+
+The stack implementation has been the following:
+1. Initialize Stack: Creates a new stack and sets its top pointer to NULL.
+2. Check if Stack is Empty: Returns true if the stack’s top pointer is NULL.
+3. Push onto Stack: Adds a new node to the top of the stack, increasing its size.
+4. Pop from Stack: Removes the top node from the stack, decreasing its size.
+5. Get k-th Move from Top: Traverses the stack to find the k-th node from the top.
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/e212df51-2525-4c99-9bca-8ec55da30524)
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/51d50b9c-a6a2-4345-835f-60eb8efb3e79)
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/44a97205-a8b5-457a-b884-83e8ec5005b9)
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/ec437744-19da-43e0-9fe7-aa234311d77f)
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/302ec882-a3d6-444b-87ec-63ba9f3b778c)
+
+Big O Performance:
+
+* STACK:
+* Initialization and Checking Empty: Both are O(1).
+* Push and Pop: Both are 0(1)
+* Linear Search: O(k), where k is the position from the top. Since we have a small dataset, this is efficient
+
+FUNCTION:
+Queue Operations: O(1)
+Combat Loop: The loop runs for each turn, so its complexity is O(n), where n is the number of turns.
+Skill Selection and Application: For both the player and enemy, skill selection involves checking and validating skills, which is O(MAX_SKILL)
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/b05c9ecf-e129-4049-a114-e67230cad660)
+
+
+
+Development Time
+* Time Required: Approximately 8-10 hours.
+
+Code Location:
+*The code can be found in game.c from lines 28 to 510. (code from Stack, queue, hashtable, and fightflow implementation ).
 
 ## Scenario Graph
 ##
