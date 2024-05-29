@@ -308,14 +308,111 @@ Development Time
 
 Code Location:
 *The code can be found in game.c from lines 28 to 510. (code from Stack, queue, hashtable, and fightflow implementation ).
-
-## Scenario Graph
 ##
 
+## Scenario Graph
+This objective involves using a graph data structure to connect various scenarios in the game. Each node in the graph represents a scenario, and edges between nodes indicate possible routes a player can take upon winning all battles in a scenario.
+
+Due to this section length limitation, we can not explain with details the whole code but we an break it down a little bit.
+
+Structures needed to implement the objective:
+
+`typedef struct SNode {`
+
+   `Scenario scenario;`
+
+    `struct SNode* adjacent[MAX_SCENARIOS-1];`
+
+    `int num_adjacent;`
+
+`}SN;`
+
+
+`typedef struct graph {`
+
+   ` SN nodes[MAX_SCENARIOS];`
+
+    `int num_nodes;`
+
+`}Graph;`
+
+The main 4 parts of this objective implementation are these functions:
+1. Graph Initialization: Dedicated to creating a new graph, allocating space, and setting the number of nodes (future scenarios) to 0.
+2. Add Scenario: Insert a scenario node into the graph.
+3. Add Edges: Create directed edges between scenarios.
+4. Navigate Scenarios: Traverse scenarios based on the player's progress.
+
+Big O performance:
+
+* Graph Initialization: O(1) - Constant time complexity for initializing the graph.
+* Add Scenario: O(1) - Constant time complexity for adding a scenario.
+* Add Edges: O(1) - Constant time complexity for adding an edge between two scenarios.
+* Navigate Scenarios: O(V + E) - Linear time complexity, where V is the number of vertices (scenarios) and E is the number of edges (connections between scenarios).
+
+Development Time:
+
+* Approximately 12-14 hours for full implementation and testing.
+
+Location:
+
+* All the code from files `graph.c` and `graph.h` is dedicated to this objective.
+##
+
+
 ## Start and End Nodes
+The goal of this implementation is to establish the start and end nodes for the game scenarios and mark the path the player must follow to complete the story. This involves initializing a graph of scenarios, setting up the paths between them, and integrating this into the main game loop where the player navigates through the scenarios.
+
+`for (int i = 0; i < num_scenarios; i++) `
+    {
+        addScenario(graph, scenarios[i]);
+    }
+
+    int path01[] ={START_NODE_IDX, 1};  // S1 - S2, S1 is the start node
+    int path02[] = {START_NODE_IDX, 2};
+    int path03[] ={1, 2};   // S2-S3
+    int path04[] ={2, 1};   // S3-S2
+    int path05[] ={1, END_NODE_IX}; // S2 -S4, S4 is the end node
+    int path06[] ={2, END_NODE_IX}; // S3 -S4
+    addEdges(graph, path01[0], path01[1]);
+    addEdges(graph, path02[0], path02[1]);
+    addEdges(graph, path03[0], path03[1]);
+    addEdges(graph, path04[0], path04[1]);
+    addEdges(graph, path05[0], path05[1]);
+    addEdges(graph, path06[0], path06[1]);
+
+These arrays define the paths (edges) between scenarios (nodes) in the graph.
+* path01: Represents a path from the start node (START_NODE_IDX) to scenario 1.
+* path02: Represents a path from the start node (START_NODE_IDX) to scenario 2.
+* path03: Represents a path from scenario 1 to scenario 2.
+* path04: Represents a path from scenario 2 to scenario 1 (allows backtracking).
+* path05: Represents a path from scenario 1 to the end node (END_NODE_IDX).
+* path06: Represents a path from scenario 2 to the end node (END_NODE_IDX).
+
+Big O Complexity:
+
+* The loop runs num_scenarios times, and assuming addScenario operates in constant time O(1) for each addition, the time complexity is 
+(n), where n is the number of scenarios. 
+
+Development Time: 
+
+* The estimated time required for developing this part of the code is around 4 hours, which includes implementing the scenario and edge addition and testing for correctness.
+
+Code Location: 
+
+* The implementation belongs to the main function, so in `main.c`. In lines 202 to 220.
+
 ##
 
 ## Scenario Logic
+The function in charge of this objective is `makeDecision`. It is designed to handle the logic where a player's decision in a given scenario affects the enemies they will face. This function takes in the game graph, the current scenario index, and the decision index made by the player. Based on the decision, it retrieves the appropriate set of enemies for that scenario and prints their details.
+Algorithm's Performance
+
+Time Complexity:
+
+Validating the decision index: O(1)
+Retrieving and printing enemies: O(n), where n is the number of enemies (bounded by MAX_ENEMIES).
+Overall: O(n)
+
 
 
 ***
