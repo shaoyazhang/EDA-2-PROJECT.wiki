@@ -88,26 +88,49 @@ The skill system was developed to define specific skills for both the player and
 
 This is the function to make character and enemy apply their skills and update their points
 
-void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkillIdx, int turnIdx)
-
+void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkillIdx, int turnIdx, Stack* stack, bool timeStrikeUsed)
+{
     if (turnIdx == 1) // players turn
     {
         // update points after player applies a skill
         if (strcmp(player->skills[playerSkillIdx].type, "Direct attack") == 0)
         {
+            push(stack, playerSkillIdx); // push the player's used skills into the stack
+            if (timeStrikeUsed) // if it's a strike, double the power of skills
+            {
             // if it is a direct attack, we update enemy's points
-            enemy->hp += player->skills[playerSkillIdx].hp;
-            enemy->atk += player->skills[playerSkillIdx].atk;
-            enemy->def += player->skills[playerSkillIdx].def;
+            enemy->hp += player->skills[playerSkillIdx].hp * 2;
+            enemy->atk += player->skills[playerSkillIdx].atk * 2;
+            enemy->def += player->skills[playerSkillIdx].def * 2;
+            }
+            else if (!timeStrikeUsed) // If it is not a strike use skills normally
+            {
+                // if it is a direct attack, we update enemy's points
+                enemy->hp += player->skills[playerSkillIdx].hp;
+                enemy->atk += player->skills[playerSkillIdx].atk;
+                enemy->def += player->skills[playerSkillIdx].def;
+            }
         }
         else if ((strcmp(player->skills[playerSkillIdx].type, "Temporary modifier") == 0) &&
             player->skills[playerSkillIdx].duration >0)
         {
+            if (timeStrikeUsed)
+            {      
             // if it is a temporary modifier, we update player's points
-            player->atk += player->skills[playerSkillIdx].atk;
-            player->def += player->skills[playerSkillIdx].def;
-            player->hp += player->skills[playerSkillIdx].hp;
+            player->atk += player->skills[playerSkillIdx].atk * 2;
+            player->def += player->skills[playerSkillIdx].def * 2;
+            player->hp += player->skills[playerSkillIdx].hp * 2;
             player->skills[playerSkillIdx].duration--;
+            push(stack, playerSkillIdx);
+            }
+            else if(!timeStrikeUsed)
+            {
+                player->atk += player->skills[playerSkillIdx].atk;
+                player->def += player->skills[playerSkillIdx].def;
+                player->hp += player->skills[playerSkillIdx].hp;
+                player->skills[playerSkillIdx].duration--;
+                push(stack, playerSkillIdx);
+            }
         }
     }
     else if (turnIdx == 2) // enemy's turn
@@ -127,9 +150,10 @@ void applySkill (Character* player, Enemy* enemy, int playerSkillIdx, int pcSkil
             enemy->atk += enemy->skills[pcSkillIdx].atk;
             enemy->def += enemy->skills[pcSkillIdx].def;
             enemy->hp += enemy->skills[pcSkillIdx].hp;
-            enemy->skills[pcSkillIdx].duration--;
+            enemy->skills[pcSkillIdx].duration--; 
         }
     }
+}
 
 Variables Used and Their Purposes:
 
