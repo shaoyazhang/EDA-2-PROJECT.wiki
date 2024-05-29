@@ -160,6 +160,8 @@ Variables Used and Their Purposes:
 * playerSkillIdx: Index of the skill being used by the player.
 * pcSkillIdx: Index of the skill being used by the enemy.
 * turnIdx: Indicates whose turn it is (1 for player, 2 for enemy).
+* stack: To push used skills in the stack
+* timeStrikeUsed: A boolean argument to decide if it is a "Time Strike"
 
 
 Big O Performance:
@@ -195,12 +197,12 @@ These are the main variables and their purose:
 
 * Queue `q`: Manages the sequence of turns.
 * Node `newNode`: Represents an individual turn in the queue.
-* Character `player` and `enemy`: Store attributes and skills of the player and the enemy.
+* String `player` and `enemy`: Indicate if it is "player" or "enemy" enqueued.
 * Turn Index `turnIdx`: Indicates whose turn it is (player or enemy).
 
 Data Structures Chosen and Expected Use :
 
-* Queue: As we have seen in class it ensures a first-in-first-out (FIFO) order of turns, simulating a fair turn-based combat system.
+* Queue: As we have seen in class it ensures a first-in-first-out (FIFO) order of turns, simulating a fair turn-based combat system in which who is enqueued first, who will be dequeued first.
 * Node: Represents each turn in the queue with a link to the next node (Linked list).
 
 Big O Performance:
@@ -213,7 +215,7 @@ Development Time
 * Time Required: Approximately 8 hours.
 
 Code Location:
-*  ` Game.c `, from line 95 to line 205.
+*  ` Game.c `.
 
 ##
 
