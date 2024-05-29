@@ -158,9 +158,86 @@ Location in Code:
 ##
 
 ## Queue-based turns
+The queue-based turn system uses a queue data structure to manage and alternate the turns between the player and the enemy during combat. It is formed by the functions `queueInit (), isEmpty (Queue* q), enqueue (Queue* q, const char* name), enqueueTurns(Queue* q), printQueue(Queue* q), dequeue (Queue* q) and freeQueue(Queue* q)`. 
+
+The algorithms used are:
+
+* Queue Initialization: Allocates and initializes an empty queue.
+* Enqueue: Adds a new entity ("player" or "enemy") to the end of the queue.
+* Dequeue: Removes the entity at the front of the queue, representing the current turn.
+* Enqueue Turns: Populates the queue with turns using a 50-50 probability for player and enemy turns.
+
+These are the main variables and their purose:
+
+* Queue `q`: Manages the sequence of turns.
+* Node `newNode`: Represents an individual turn in the queue.
+* Character `player` and `enemy`: Store attributes and skills of the player and the enemy.
+* Turn Index `turnIdx`: Indicates whose turn it is (player or enemy).
+
+Data Structures Chosen and Expected Use :
+
+* Queue: As we have seen in class it ensures a first-in-first-out (FIFO) order of turns, simulating a fair turn-based combat system.
+* Node: Represents each turn in the queue with a link to the next node (Linked list).
+
+Big O Performance:
+* Initialization 𝑂(1)
+* Enqueue 𝑂(1)
+* Dequeue 𝑂(1)
+* Enqueue turns 𝑂(𝑛), where 𝑛 is the number of turns (MAX_BATTLE_TURNS).
+
+Development Time
+* Time Required: Approximately 8 hours.
+
+Code Location:
+*  ` Game.c `, from line 95 to line 205.
+
 ##
 
 ## Fight flow
+This function implements the turn-based combat system using a queue to manage turns. Since it is just a big function let's break down the main parts:
+
+**_Note: The hash table used in this function is part of a desirable objective and will be discussed in detail later. For now, consider that it tracks skill usage during combat and is taken into account for performance and other aspects of the game._**
+
+* Initialization
+
+    printf("Player HP: %d, ATK: %d, DEF: %d\n", player.hp, player.atk, player.def);
+    printf("Enemy HP: %d, ATK: %d, DEF: %d\n", enemy.hp, enemy.atk, enemy.def);
+    printf("\n");
+    
+    // stack
+    Stack* stack = stackInit(); 
+    bool timeStrikeUsed = false;
+    int oneTimeStrike = 1;
+    int k = rand()%stack->size + 1; // random k-th move
+    int strikeSkillIdx = getKthMoveIndexFromTop(stack, k); // return the strike skill index
+
+1. Prints initial HP, ATK, and DEF of both player and enemy.
+2. Initializes a stack to store moves and a hash table to track skill usage.
+3. Determines a random skill.
+
+* Combat Loop
+
+The loop continues until the queue is empty. And on each iteration, the front of the queue is checked to determine whose turn it is.
+
+`while (!isEmpty(q)) ... `
+
+1. In the Player's Turn:
+
+- Prompts the player to select a skill.
+- Validates the player's selection ensuring it's a valid and available skill.
+- Applies the selected skill and updates the skill usage count.
+
+2. In the enemy's Turn:
+
+* Randomly selects an available skill for the enemy.
+* Applies the selected skill and updates the skill usage count.
+
+End of Turn:
+
+Dequeues the turn from the queue.
+Prints updated HP, ATK, and DEF of both characters.
+Checks if the player or enemy has won the battle.`
+
 ##
 
 ## Scenario Graph
