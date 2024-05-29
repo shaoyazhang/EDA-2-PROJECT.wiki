@@ -476,31 +476,21 @@ Location¨
 
 ##
 ## Test related objectives
+
 All tests can be found in the file `tests.c`. In the following image, the test01 can be seen. It tests loading the character's data.
 
 ![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/f6781836-5b09-4a07-8bec-4327e6c65ac3)
 
 We have a total of 8 tests:
-Test
-Test
-Test
-Test
-Test
-Test
-Test
-Test
-Test
+
+1. test for loading characters' data.
+2. test for loading scenarios' data.
+3. test for the queue. 
+4. test for stack.
+5. test for queue turn && fight flow
+6. test for enemies' data (This function has been merged to scenarioInit()).
+7. test for the graph.
+8. test for scenarios navigation.
+
 ***
 ***
-What we have to write for each objective :
-(Ikernote): No have falta todo hay objetivos queue son muy tontos y si lo queue see va a escribir es demasiado tonto o redundant no  hace falta .
- 
-·Description of how was implemented
-·main characteristics of the data structures and algorithms implemented toward this objective and its behavior
- -Which variables were used and for which purpose?
- -What were the data structures chosen for this objective? What is their expected use?
- -What was the algorithm chosen for this objective? What is its expected behavior? What about its performance in terms of Big O?
- -What limitations does the algorithm have? What about its implementation?
- -What can be improved?
- -Time: Time required for developing this objective
- -Location: What code line and which file does this implementation belong to?
