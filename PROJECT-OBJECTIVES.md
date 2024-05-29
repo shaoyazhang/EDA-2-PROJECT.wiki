@@ -407,13 +407,85 @@ Code Location:
 The function in charge of this objective is `makeDecision`. It is designed to handle the logic where a player's decision in a given scenario affects the enemies they will face. This function takes in the game graph, the current scenario index, and the decision index made by the player. Based on the decision, it retrieves the appropriate set of enemies for that scenario and prints their details.
 Algorithm's Performance
 
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/0910e383-e6e4-4d60-b025-69c09ba35f1a)
+
 Time Complexity:
 
-Validating the decision index: O(1)
-Retrieving and printing enemies: O(n), where n is the number of enemies (bounded by MAX_ENEMIES).
-Overall: O(n)
+* Validating the decision index: O(1)
+* Retrieving and printing enemies: O(n), where n is the number of enemies (bounded by MAX_ENEMIES).
+* Overall: O(n)
 
+Location:
 
+* In the graph.c file between lines 244 and 261.
+
+***
+***
+# Desirable objectives 
+## JSON related objectives
+* Load game configuration (scenarios, enemies, questions, options) from a text file or JSON
+* Load the skills from a text file or JSON
+
+In the following image, you will be able to see a fragment of our `scenario_config.json` file. It contains an example of how we implemented the enemies,  enemy skills, decisions, options, and even scenario configurations in JSON. It was quite a challenge for us since this has been our first time using this format.
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/750c6e26-092f-45cd-be9e-93314039dbf3)
+
+Location:
+Files `scenario_config.json` and `skills.json` 
+
+##
+
+## Dict-based system to count usage of skills.
+The goal is to implement a system that tracks the usage of various skills during a fight between a player and an enemy. The system uses a hash table to maintain counts of each skill used by both the player and the enemy. And the final purpose is to print the total skills used. 
+
+1. Initialization of hashtable
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/30b1b2bf-7947-4edb-bfda-06488af631f8)
+
+2. Function to create the hashvalue
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/a4aae278-bce1-4885-9312-80b908ebee94)
+
+This function is a variation of the well-known function "shift-and-add".
+
+3. Function in charge of counting the usage of skills
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/99e53c5c-6454-43e1-ac6e-a3b4a3c86ea8)
+
+* The function traverses the linked list at the given index to search for the skill name.
+* If the skill is found `(strcmp(entry->skillName, skillName) == 0)`, its count is incremented by one, and the function returns.
+* If the skill is not found in the linked list, a new node is created using malloc.
+* The skill name is copied to the new node, and its count is set to 1.
+* The next pointer of the new node is set to NULL.
+
+4. Function to print the skills
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/6fa0093b-49de-4908-948e-254557943395)
+
+5. We free the allocated memory.
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/260a2ef3-2884-43fa-ae8d-7da6616a4346)
+
+Big O Performance:
+* The Hash function has O(n) complexity, where n is the length of the sill name.
+* Increment Skill Count has O(1).
+* Free hash table has O(n) complexity, being n the entries that are not NULL. 
+
+Location¨
+* In lines 450 to 535 of `game.c`.
+
+##
+## Test related objectives
+All tests can be found in the file `tests.c`. In the following image, the test01 can be seen. It tests loading the character's data.
+
+![image](https://github.com/shaoyazhang/EDA-2-PROJECT/assets/167549838/f6781836-5b09-4a07-8bec-4327e6c65ac3)
+
+We have a total of 8 tests:
+Test
+Test
+Test
+Test
+Test
 
 ***
 ***
